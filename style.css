@@ -110,7 +110,7 @@
         margin-left: 10px;
         height: 425px;
         width: 800px;
-        background-color: rgb(144, 171, 96);
+        background-color: rgb(155, 184, 106);
         column-gap: 20px;
         display: flex;
     }
@@ -119,18 +119,18 @@
         margin-right: 10px;
         height: 425px;
         width: 700px;
-        background-color: rgb(144, 171, 96);
+        background-color: rgb(155, 184, 106);
 
         display: inline-block;
     }
 
     .box-1-1 {
         margin-left: 10px;
-        margin-top: 60px;
-        height: 350px;
+        margin-top: 30px;
+        height: 380px;
         width:350px;
         
-        background-color: rgb(135, 200, 23);
+        background-color: rgba(91, 144, 0, 0);
         
         display: inline-block;
     }
@@ -140,7 +140,7 @@
         margin-top: 10px;
         height: 400px;
         width: 400px;
-        background-color: rgb(105, 144, 36);
+        background-color: rgba(187, 218, 133, 0);
         
         display: inline-block;
     }
