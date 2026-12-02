@@ -1,5 +1,5 @@
 # treetime
-a silly little time tracker with trees
+a silly little time tracker with trees, made in html and css + tailwind
 
 this is my first time making a website as a fun personal project and not just doing it as torture in school, so it's probably somewhat janky?
 i also don't know how readmes are supposed to be formatted so this'll probably get fixed sometime during development
@@ -10,3 +10,7 @@ this is the barebones concept of the website, and it'll later become more fleshe
 2. can not draw pretty trees yet lol
 
 <img width="1920" height="1080" alt="treetime_start_screen" src="https://github.com/user-attachments/assets/12f7cfbd-17ec-4fa7-8752-8aff7abdce91" />
+<img width="1920" height="963" alt="Screenshot (1837)" src="https://github.com/user-attachments/assets/e39cfb2d-af06-4114-b944-975430f5169c" />
+
+
+# installation guide
