@@ -7,32 +7,45 @@
         
         <link rel="stylesheet" href="style.css">
 
-
         <script src="https://cdn.tailwindcss.com"></script>
 
     </head>
-    <body style = "background-color: beige;">
+    <body style = "background-color: #f5f5dc;">
         <div id="startscreen" onclick="revealWebsite()" onclick="Key">
-        <img src="images/treetime_startscreen_trans.png" alt="tree time start screen" class="fullscreen-img">
+            <img src="images/treetime_startscreen_trans.png" alt="tree time start screen" class="fullscreen-img">
         </div>
         
         <div id="main-treetime">
-        <h1 class="text-5xl my-6" style="font-family:'Daydream'">treetime</h1>
-        <h4 style="font-family:'Japan';" class="font-semibold">a tree* to track how long you focus</h4>
-        <img src="images/clock.png" alt="a green little clock" class="block mx-auto w-24 my-3">        
-        <h6 style="font-family:'Japan';" class="text-sm mb-3">*disclaimer: treetime does not have good looking trees cause idk how to draw them yet, i'm working on it though...</h6>
+            <h1 class="text-5xl my-6" style="font-family:'Daydream'">treetime</h1>
+            <h4 style="font-family:'Japan';" class="font-semibold">a tree* to track how long you focus</h4>
+            <img src="images/clock.png" alt="a green little clock" class="block mx-auto w-24 my-3">        
+            <h6 style="font-family:'Japan';" class="text-sm mb-3">*disclaimer: treetime does not have good looking trees cause idk how to draw them yet, i'm working on it though...</h6>
         </div>
 
         <div class="container">
             <div class="box-1 border-4 border-[#5e7437] rounded-lg">
-                <div class="box-1-1">b</div>
-                <div class="box-1-2">b</div>
+                <div class="box-1-1 content-center text-center border-4 border-[#5e7437] rounded-lg bg-[#bbda85]">
+                    <div class="border-4 mx-6 mb-1 rounded-lg text-[#5e7437] border-[#5e7437] bg-[#f5f5dc]">
+                        <div style="font-family: 'Daydream';" class="text-xl mb-2 mt-1">
+                            trees
+                        </div>
+                        <div id="displayCounter" style="font-family: 'Daydream';" class="text-5xl mb-2">
+                            0
+                        </div>
+                    </div>
+                    <img id="countertree" class="w-60 mx-auto" src="images/countertree.png" >
+                </div>
+
+                <div class="box-1-2">
+                    <img id="treegrow" src="images/sapling.gif" class="border-4 border-[#5e7437] rounded-lg bg-[#bbda85]">
+                </div>
             </div>
 
             <div class="box-2 border-4 border-[#5e7437] rounded-lg">
                 <br>
                 <br>
                 <br>
+
                 <div id="displayTimer" style="font-family: 'Daydream';" class="text-6xl text-center text-[#bbda85] -mt-4 mb-3">
                     00:00:00
                 </div>
@@ -53,26 +66,57 @@
 
         <script>
 
-            let [seconds, minutes, hours] = [0, 0, 0];
+            let [seconds, minutes, hours, treeHours] = [0, 0, 0, 0];
             displayTime = document.getElementById("displayTimer");
             let timer = null;
+            const maintree = document.getElementById("treegrow");
+            const sapling = "images/sapling.gif";
+            const smalltree = "images/smalltree.gif";
+            const tree = "images/tree.gif";
+            const bigtree = "images/bigtree.gif";
+            treeCounter = document.getElementById("displayCounter");
+            
 
             function clocktime() {
+
                 seconds++;
                 if (seconds == 60) {
                     seconds = 0;
                     minutes++;
-                    if(minutes==60) {
+                    if(minutes == 60) {
                         minutes = 0;
                         hours++;
                     }
                 }
 
+                if (minutes >= 0 && minutes < 15) {
+                    maintree.src = sapling;
+                }
+
+                if (minutes >= 15 && minutes < 30) {
+                    maintree.src = smalltree;
+                }
+
+                if (minutes >= 30 && minutes < 45) {
+                    maintree.src = tree;
+                }
+
+                if (minutes >= 45 && minutes <= 60) {
+                    maintree.src = bigtree;
+                }
+
+
                 let h = hours < 10 ? "0" + hours : hours;
                 let m = minutes < 10 ? "0" + minutes : minutes;
                 let s = seconds < 10 ? "0" + seconds : seconds;
-
                 displayTime.innerHTML = h + ":" + m + ":" + s;
+
+                if (seconds % 60 === 0) {
+                    treeHours++;
+                    let t = treeHours;
+                    treeCounter.innerHTML = t;
+                }
+
             }
 
             function start() {
@@ -93,8 +137,6 @@
             }
 
         </script>
-
-
 
         <script>
             function revealWebsite() {
